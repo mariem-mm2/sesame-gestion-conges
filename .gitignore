@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+vendor/
+bin/
+obj/
+
+# Fichiers d'environnement et secrets
+.env
+.env.local
+*.user
+
+# Fichiers de build
+dist/
+build/
+out/
+
+# Stocks locaux / Fichiers joints
+uploads/
+*.log
