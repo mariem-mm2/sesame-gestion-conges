@@ -5,10 +5,24 @@ backend/target/
 frontend/node_modules/
 frontend/dist/
 
+# General dependencies and build output
+node_modules/
+vendor/
+bin/
+obj/
+dist/
+build/
+out/
+
 # Local environment
 .env
 .env.*
 !.env.example
+*.user
+
+# Local files and uploads
+uploads/
+*.log
 
 # IDE and OS files
 .idea/
