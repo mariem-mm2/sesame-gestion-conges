@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Demande de congé soumise</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8fafc; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 32px auto; background: #ffffff; border-radius: 8px;
+               border: 1px solid #e2e8f0; overflow: hidden; }
+    .header { background: #0f1e4a; padding: 24px 32px; }
+    .header-brand { display: flex; align-items: center; gap: 12px; }
+    .header-brand .brand-name { color: #ffffff; font-size: 20px; font-weight: 900; letter-spacing: 0.1em; }
+    .header-brand .brand-sub { color: #2ec4b6; font-size: 11px; margin-top: 2px; }
+    .header h1 { color: #ffffff; margin: 12px 0 0; font-size: 16px; font-weight: 600; }
+    .header p { color: rgba(255,255,255,0.5); margin: 4px 0 0; font-size: 12px; }
+    .body { padding: 32px; }
+    .body p { color: #334155; font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+    .card { background: #f1f5f9; border-radius: 6px; padding: 16px 20px; margin: 20px 0; }
+    .card-row { display: flex; justify-content: space-between; padding: 6px 0;
+                border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+    .card-row:last-child { border-bottom: none; }
+    .card-row .label { color: #64748b; }
+    .card-row .value { color: #0f172a; font-weight: 600; }
+    .badge { display: inline-block; background: #fef3c7; color: #92400e;
+             border-radius: 20px; padding: 3px 12px; font-size: 12px; font-weight: 600; }
+    .footer { background: #f8fafc; padding: 16px 32px; text-align: center; }
+    .footer p { color: #94a3b8; font-size: 11px; margin: 0; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="header-brand">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="10" fill="#1a2e6e"/>
+        <path d="M10 10 Q4 32 10 54" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M54 10 Q60 32 54 54" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M32 14 C44 14 50 22 50 30 C50 38 43 44 34 44 C25 44 19 38 19 30 C19 23 24 18 31 18 C37 18 41 23 41 29 C41 35 37 38 32 38 C28 38 25 34 26 31" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <path d="M26 31 C25 27 28 23 32 23 C36 23 39 26 39 30 C39 34 36 37 32 37" stroke="#2ec4b6" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div>
+        <div class="brand-name">SESAME</div>
+        <div class="brand-sub">School of High-Tech, AI &amp; Management</div>
+      </div>
+    </div>
+    <h1>Gestion des congés</h1>
+    <p>Notification automatique</p>
+  </div>
+  <div class="body">
+    <p>Bonjour <strong th:text="${prenom + ' ' + nom}">Prénom Nom</strong>,</p>
+    <p>Votre demande de congé a bien été enregistrée et transmise au service des Ressources Humaines. Vous serez informé(e) dès qu'une décision aura été prise.</p>
+    <div class="card">
+      <div class="card-row">
+        <span class="label">Type de congé</span>
+        <span class="value" th:text="${typeConge}">Congé annuel</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Date de début</span>
+        <span class="value" th:text="${dateDebut}">01/09/2026</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Date de fin</span>
+        <span class="value" th:text="${dateFin}">05/09/2026</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Durée</span>
+        <span class="value" th:text="${nombreJours + ' jour(s)'}">5 jour(s)</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Statut</span>
+        <span class="badge">En attente</span>
+      </div>
+    </div>
+    <p>Connectez-vous à la plateforme pour suivre l'évolution de votre demande.</p>
+  </div>
+  <div class="footer">
+    <p>© 2026 Université Sesame — Ce message est généré automatiquement, merci de ne pas y répondre.</p>
+  </div>
+</div>
+</body>
+</html>

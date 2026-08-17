@@ -7,8 +7,9 @@ import com.universite.conges.entity.DemandeConge;
 import com.universite.conges.entity.Enseignant;
 import com.universite.conges.entity.Personnel;
 import com.universite.conges.entity.Utilisateur;
+import com.universite.conges.entity.enums.Role;
 import com.universite.conges.entity.enums.StatutDemande;
-import com.universite.conges.entity.enums.TypeNotification;
+import com.universite.conges.entity.enums.StatutUtilisateur;
 import com.universite.conges.exception.NotFoundException;
 import com.universite.conges.repository.DemandeCongeRepository;
 import com.universite.conges.repository.EnseignantRepository;
@@ -74,8 +75,9 @@ public class DemandeCongeService {
 
         DemandeConge sauvegardee = demandeCongeRepository.save(demande);
 
-        notificationService.notifier(utilisateur.getId(), TypeNotification.DEMANDE_CREEE,
-                "Votre demande de congé (« " + sauvegardee.getType() + " ») a été soumise et est en attente de validation.");
+        // Notify employee (in-app + email) and all RH users (email)
+        List<Utilisateur> rhUsers = utilisateurRepository.findByRoleAndStatut(Role.RH, StatutUtilisateur.ACTIF);
+        notificationService.notifierDemandeCreee(utilisateur, sauvegardee, rhUsers);
 
         return toResponse(sauvegardee);
     }
@@ -154,9 +156,8 @@ public class DemandeCongeService {
 
         DemandeConge sauvegardee = demandeCongeRepository.save(demande);
 
-        notificationService.notifier(sauvegardee.getUtilisateur().getId(), TypeNotification.STATUT_CHANGE,
-                "Votre demande de congé n°" + sauvegardee.getId()
-                        + " est maintenant « " + sauvegardee.getStatut() + " ».");
+        // Notify employee (in-app + email)
+        notificationService.notifierStatutChange(sauvegardee.getUtilisateur(), sauvegardee);
 
         return toResponse(sauvegardee);
     }

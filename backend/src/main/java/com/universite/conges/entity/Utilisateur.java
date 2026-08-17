@@ -42,6 +42,9 @@ public class Utilisateur {
     @Column(nullable = false)
     private StatutUtilisateur statut;
 
+    @Column(name = "mot_de_passe")
+    private String motDePasse;
+
     public Utilisateur() {
     }
 
@@ -101,6 +104,9 @@ public class Utilisateur {
     public void setRole(Role role) {
         this.role = role;
     }
+
+    public String getMotDePasse() { return motDePasse; }
+    public void setMotDePasse(String motDePasse) { this.motDePasse = motDePasse; }
 
     public StatutUtilisateur getStatut() {
         return statut;

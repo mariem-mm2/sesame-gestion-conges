@@ -1,9 +1,17 @@
 # Java / Maven
 backend/target/
 
+# Spring Boot — do NOT commit credentials
+backend/src/main/resources/application-prod.properties
+backend/src/main/resources/application-local.properties
+
 # Node / Vite
 frontend/node_modules/
 frontend/dist/
+frontend/public/Downloads/
+
+# Downloads folder — personal files, not part of the project
+frontend/public/Downloads/
 
 # General dependencies and build output
 node_modules/

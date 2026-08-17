@@ -10,6 +10,7 @@ public record LoginResponse(
         String statut,
         String matricule,
         String departement,
-        String fonction
+        String fonction,
+        String token
 ) {
 }

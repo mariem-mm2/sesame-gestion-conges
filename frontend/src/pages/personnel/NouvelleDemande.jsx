@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { createDemande } from '../../api/demandes'
+import { useToast } from '../../context/ToastContext'
 import Button from '../../components/Button'
 import { TYPE_LABELS } from '../../lib/labels'
 import { formatDate } from '../../lib/format'
@@ -28,6 +29,7 @@ function aujourdhui() {
 export default function NouvelleDemande() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const { addToast } = useToast()
   const [form, setForm] = useState(INITIAL_FORM)
   const [justificatif, setJustificatif] = useState(null)
   const [step, setStep] = useState('form')
@@ -63,6 +65,7 @@ export default function NouvelleDemande() {
         motif: form.motif.trim() || null,
         justificatif: justificatif ? justificatif.name : null
       })
+      addToast('Votre demande a bien été soumise.', 'success')
       navigate(`${base}/mes-demandes`)
     } catch (err) {
       setError(err.message || 'Impossible d’envoyer la demande.')

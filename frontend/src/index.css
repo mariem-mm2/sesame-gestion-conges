@@ -6,4 +6,50 @@
   body {
     @apply bg-slate-100 text-slate-900 antialiased;
   }
+
+  /* Smooth scrolling */
+  * {
+    scroll-behavior: smooth;
+  }
+
+  /* Better focus rings */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
+
+@layer components {
+  /* Reusable calendar styles override */
+  .rbc-calendar {
+    @apply font-sans;
+    min-height: 500px;
+    padding: 16px;
+  }
+  .rbc-toolbar button {
+    @apply rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-100;
+  }
+  .rbc-toolbar button.rbc-active {
+    @apply border-primary-500 bg-primary-50 text-primary-700;
+  }
+  .rbc-header {
+    @apply py-2 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .rbc-today {
+    @apply bg-primary-50/50;
+  }
 }

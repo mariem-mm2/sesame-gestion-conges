@@ -8,6 +8,7 @@ import Loading from '../../components/Loading'
 import ErrorState from '../../components/ErrorState'
 import { formatDate, formatDateTime } from '../../lib/format'
 import { TYPE_LABELS } from '../../lib/labels'
+import { useToast } from '../../context/ToastContext'
 
 const STATUTS = [
   { value: 'EN_ATTENTE', label: 'En attente' },
@@ -17,10 +18,10 @@ const STATUTS = [
 ]
 
 export default function DemandesConge() {
+  const { addToast } = useToast()
   const [demandes, setDemandes] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [toast, setToast] = useState(null)
 
   const [filtres, setFiltres] = useState({
     nom: '',
@@ -54,11 +55,6 @@ export default function DemandesConge() {
     charger()
   }, [])
 
-  const afficherToast = (message) => {
-    setToast(message)
-    window.setTimeout(() => setToast(null), 4000)
-  }
-
   const surChangementFiltre = (champ, valeur) => {
     setFiltres((anciens) => ({ ...anciens, [champ]: valeur }))
   }
@@ -69,21 +65,13 @@ export default function DemandesConge() {
 
   const reinitialiser = () => {
     const vide = {
-      nom: '',
-      matricule: '',
-      departement: '',
-      type: '',
-      statut: '',
-      dateDebut: '',
-      dateFin: ''
+      nom: '', matricule: '', departement: '', type: '', statut: '', dateDebut: '', dateFin: ''
     }
     setFiltres(vide)
     charger(vide)
   }
 
-  const fermerModale = () => {
-    setDemandeOuverte(null)
-  }
+  const fermerModale = () => setDemandeOuverte(null)
 
   const traiter = async (id, action, commentaire) => {
     try {
@@ -93,10 +81,10 @@ export default function DemandesConge() {
         await refuserDemande(id, commentaire)
       }
       fermerModale()
-      afficherToast('La demande a bien été mise à jour.')
+      addToast('La demande a bien été mise à jour.', 'success')
       charger()
     } catch (err) {
-      afficherToast(err.message || "Une erreur est survenue lors du traitement.")
+      addToast(err.message || 'Une erreur est survenue lors du traitement.', 'error')
     }
   }
 
@@ -104,7 +92,7 @@ export default function DemandesConge() {
     setComplements((anciens) => ({ ...anciens, [demandeOuverte.id]: commentaire }))
     const nom = `${demandeOuverte.prenom} ${demandeOuverte.nom}`
     fermerModale()
-    afficherToast(`Demande de complément transmise à ${nom} (simulation).`)
+    addToast(`Demande de complément transmise à ${nom}.`, 'info')
   }
 
   const columns = [
@@ -178,12 +166,6 @@ export default function DemandesConge() {
           Consultez, validez ou refusez les demandes de congé de l’établissement.
         </p>
       </div>
-
-      {toast && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          {toast}
-        </div>
-      )}
 
       <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

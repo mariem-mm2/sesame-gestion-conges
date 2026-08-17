@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Nouvelle demande de congé à traiter</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8fafc; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 32px auto; background: #ffffff; border-radius: 8px;
+               border: 1px solid #e2e8f0; overflow: hidden; }
+    .header { background: #1e3a5f; padding: 24px 32px; }
+    .header h1 { color: #ffffff; margin: 0; font-size: 18px; font-weight: 600; }
+    .header p  { color: #93c5fd; margin: 4px 0 0; font-size: 13px; }
+    .body { padding: 32px; }
+    .body p { color: #334155; font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+    .card { background: #f1f5f9; border-radius: 6px; padding: 16px 20px; margin: 20px 0; }
+    .card-row { display: flex; justify-content: space-between; padding: 6px 0;
+                border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+    .card-row:last-child { border-bottom: none; }
+    .card-row .label { color: #64748b; }
+    .card-row .value { color: #0f172a; font-weight: 600; }
+    .badge { display: inline-block; background: #fef3c7; color: #92400e;
+             border-radius: 20px; padding: 3px 12px; font-size: 12px; font-weight: 600; }
+    .footer { background: #f8fafc; padding: 16px 32px; text-align: center; }
+    .footer p { color: #94a3b8; font-size: 11px; margin: 0; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <h1>Université Sesame — Gestion des congés</h1>
+    <p>Nouvelle demande à traiter</p>
+  </div>
+  <div class="body">
+    <p>Bonjour,</p>
+    <p>Une nouvelle demande de congé vient d'être déposée et nécessite votre traitement.</p>
+    <div class="card">
+      <div class="card-row">
+        <span class="label">Demandeur</span>
+        <span class="value" th:text="${prenom + ' ' + nom}">Prénom Nom</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Matricule</span>
+        <span class="value" th:text="${matricule ?: '—'}">PERS-001</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Département</span>
+        <span class="value" th:text="${departement ?: '—'}">Informatique</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Type de congé</span>
+        <span class="value" th:text="${typeConge}">Congé annuel</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Période</span>
+        <span class="value" th:text="${dateDebut + ' – ' + dateFin}">01/09 – 05/09/2026</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Durée</span>
+        <span class="value" th:text="${nombreJours + ' jour(s)'}">5 jour(s)</span>
+      </div>
+      <div class="card-row">
+        <span class="label">Statut</span>
+        <span class="badge">En attente</span>
+      </div>
+    </div>
+    <p>Connectez-vous à la plateforme pour consulter et traiter cette demande.</p>
+  </div>
+  <div class="footer">
+    <p>© 2026 Université Sesame — Ce message est généré automatiquement, merci de ne pas y répondre.</p>
+  </div>
+</div>
+</body>
+</html>
